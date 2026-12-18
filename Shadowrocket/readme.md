@@ -6,9 +6,12 @@
 
 备份现有配置后，在 Shadowrocket 的「配置」页导入并选中 [routing.conf](https://raw.githubusercontent.com/gufeng0/proxy_rules/main/Shadowrocket/config/routing.conf)，将「全局路由」设为「配置」。节点需自行添加。
 
-Bitget 交易所与 Bitget Wallet 共用 `Bitget` 策略组，默认选中 `DIRECT`。可切换到 `PROXY` 跟随当前节点，或选择有可用节点的地区组。钱包规则覆盖 `web3.bitget.com` 以及 `bgwapi.io`、`bkcode.vip`、`bitkeep.com` 和它们的子域名。第三方 DApp 和区块链 RPC 仍按各自域名分流。
+`富途牛牛` 和 `Bitget` 两个策略组均默认选中 `DIRECT`。可以分别切换到 `PROXY` 跟随当前节点，或选择有可用节点的地区组。
 
-重新打开应用，在连接记录中检查 `api.bitget.com`、`ws.bitget.com` 或 `bopenapi.bgwapi.io` 命中的策略。已静态检查分组与域名规则，实际连接需在设备上确认。直连域名解析失败时，原配置允许回退到代理。
+- `富途牛牛` 覆盖富途牛牛和富途证券香港的常用域名，包括 `futunn.com`、`futuhk.com` 和 `futustatic.com`。规则选自 [v2fly/domain-list-community 的富途域名列表](https://github.com/v2fly/domain-list-community/blob/master/data/futu)，未纳入 moomoo 专属域名。
+- `Bitget` 由交易所与 Bitget Wallet 共用。钱包规则覆盖 `web3.bitget.com` 以及 `bgwapi.io`、`bkcode.vip`、`bitkeep.com` 和它们的子域名。第三方 DApp 和区块链 RPC 仍按各自域名分流。
+
+切换后重新打开应用，在连接记录中搜索 `futunn.com`、`api.bitget.com`、`ws.bitget.com` 或 `bopenapi.bgwapi.io`，检查实际命中的策略。已静态检查分组与域名规则，实际连接需在设备上确认。直连域名解析失败时，原配置允许回退到代理。
 
 配置基于用户提供的《懒人配置.conf》整理，原作者未注明。公开版省略本机节点规则和内网主机映射。分流依赖 `iab0x00/ProxyRules` 和 `blackmatrix7/ios_rule_script` 的远程规则集。配置保留了 Google 搜索跳转重写，HTTPS 解密范围为 `*.google.cn`。Bitget 分流无需 HTTPS 解密。
 
@@ -20,7 +23,7 @@ Bitget 交易所与 Bitget Wallet 共用 `Bitget` 策略组，默认选中 `DIRE
 
 | 应用 / 用途 | 文件 | 说明 |
 | --- | --- | --- |
-| 多服务分流 | [routing.conf](./config/routing.conf) | 完整配置，含 Bitget、TikTok、YouTube 等策略组 |
+| 多服务分流 | [routing.conf](./config/routing.conf) | 完整配置，含富途牛牛、Bitget、TikTok、YouTube 等策略组 |
 | 彩云天气安全去广告 | [blockAds.srmodule](./module/blockAds.srmodule) 的彩云天气分组 | 仅拦截明确的广告域名 `ad.cyapi.cn` |
 
 ## 去广告模块使用方法
