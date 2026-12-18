@@ -16,7 +16,7 @@
 
 | 应用 / 用途 | 客户端 | 文件 | 功能与限制 |
 | --- | --- | --- | --- |
-| 多服务分流 | Shadowrocket | [routing.conf](./Shadowrocket/config/routing.conf) | Bitget 默认直连，可在策略组切换代理或地区节点。需自行添加节点。 |
+| 多服务分流 | Shadowrocket | [routing.conf](./Shadowrocket/config/routing.conf) | Bitget 交易所与 Bitget Wallet 共用策略组，默认直连，可切换代理或地区节点。需自行添加节点。 |
 | 彩云天气去广告 | Shadowrocket | [blockAds.srmodule](./Shadowrocket/module/blockAds.srmodule) | 合集中的彩云天气分组：仅拦截 `ad.cyapi.cn`，不拦截活动接口，不修改天气、账户或会员信息 |
 
 其他客户端暂未提供这些规则，后续适配后再更新列表。
