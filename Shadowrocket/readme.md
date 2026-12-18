@@ -2,6 +2,14 @@
 
 收集 Shadowrocket 配置与去广告规则。沿用原来的 `module/blockAds.srmodule` 合集形式，去广告规则在同一个模块内按应用分组，不单独拆分应用模块。
 
+## 多服务分流配置
+
+备份现有配置后，在 Shadowrocket 的「配置」页导入并选中 [routing.conf](https://raw.githubusercontent.com/gufeng0/proxy_rules/main/Shadowrocket/config/routing.conf)，将「全局路由」设为「配置」。节点需自行添加。
+
+`Bitget` 策略组默认选中 `DIRECT`。可切换到 `PROXY` 跟随当前节点，或选择有可用节点的地区组。重新打开 Bitget，在连接记录中检查 `api.bitget.com` 和 `ws.bitget.com` 命中的策略。已静态检查分组与域名规则，实际连接需在设备上确认。直连域名解析失败时，原配置允许回退到代理。
+
+配置基于用户提供的《懒人配置.conf》整理，原作者未注明。公开版省略本机节点规则和内网主机映射。分流依赖 `iab0x00/ProxyRules` 和 `blackmatrix7/ios_rule_script` 的远程规则集。配置保留了 Google 搜索跳转重写，HTTPS 解密范围为 `*.google.cn`。Bitget 分流无需 HTTPS 解密。
+
 ## 去广告合集
 
 文件：[blockAds.srmodule](./module/blockAds.srmodule)。当前包含彩云天气规则，后续其他应用的去广告规则也添加到这个合集。
@@ -10,9 +18,10 @@
 
 | 应用 / 用途 | 文件 | 说明 |
 | --- | --- | --- |
+| 多服务分流 | [routing.conf](./config/routing.conf) | 完整配置，含 Bitget、TikTok、YouTube 等策略组 |
 | 彩云天气安全去广告 | [blockAds.srmodule](./module/blockAds.srmodule) 的彩云天气分组 | 仅拦截明确的广告域名 `ad.cyapi.cn` |
 
-## 使用方法
+## 去广告模块使用方法
 
 将 `blockAds.srmodule` 导入 Shadowrocket 并启用，启动连接后重新打开对应应用。
 

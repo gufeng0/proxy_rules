@@ -8,7 +8,7 @@
 
 | 客户端 | 目录与说明 | 当前内容 |
 | --- | --- | --- |
-| Shadowrocket | [Shadowrocket](./Shadowrocket/readme.md) | 去广告合集（当前包含彩云天气） |
+| Shadowrocket | [Shadowrocket](./Shadowrocket/readme.md) | 分流配置、彩云天气去广告模块 |
 
 目前只维护 `Shadowrocket/` 独立目录。Loon、Surge、Quantumult X、Egern 属于后续收集范围，有实际内容时再创建对应目录。不同客户端的配置语法与能力不同，不应直接混用。
 
@@ -16,6 +16,7 @@
 
 | 应用 / 用途 | 客户端 | 文件 | 功能与限制 |
 | --- | --- | --- | --- |
+| 多服务分流 | Shadowrocket | [routing.conf](./Shadowrocket/config/routing.conf) | Bitget 默认直连，可在策略组切换代理或地区节点。需自行添加节点。 |
 | 彩云天气去广告 | Shadowrocket | [blockAds.srmodule](./Shadowrocket/module/blockAds.srmodule) | 合集中的彩云天气分组：仅拦截 `ad.cyapi.cn`，不拦截活动接口，不修改天气、账户或会员信息 |
 
 其他客户端暂未提供这些规则，后续适配后再更新列表。
@@ -24,7 +25,7 @@
 
 1. 在当前客户端列表中查看对应说明和条目。
 2. 使用对应客户端的模块、插件或规则导入方式；完整配置可能覆盖原有设置，导入前先备份。
-3. 远程引用使用本项目的 [Raw 模块链接](https://raw.githubusercontent.com/gufeng0/proxy_rules/main/Shadowrocket/module/blockAds.srmodule)。不要直接使用上游链接，否则加载的不是本项目整理后的内容；本地修改需推送后才会出现在远程链接中。
+3. 按需导入本项目的 [完整分流配置](https://raw.githubusercontent.com/gufeng0/proxy_rules/main/Shadowrocket/config/routing.conf) 或 [去广告模块](https://raw.githubusercontent.com/gufeng0/proxy_rules/main/Shadowrocket/module/blockAds.srmodule)。
 4. 导入后检查规则冲突，通过客户端请求记录确认命中，并验证应用主要功能正常。
 
 当前模块仅包含彩云广告域名拦截，不需要 HTTPS 解密（MITM）、证书或外部脚本。
@@ -47,6 +48,8 @@
 .
 ├── Shadowrocket/          # Shadowrocket 配置、模块与规则
 │   ├── readme.md
+│   ├── config/
+│   │   └── routing.conf      # 多服务分流配置
 │   └── module/
 │       └── blockAds.srmodule # 去广告合集，按应用分组
 ├── README.md              # 总索引与维护约定

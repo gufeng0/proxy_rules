@@ -8,6 +8,7 @@
 .TemporaryItems
 
 # 本地编辑器与代理配置
+/Shadowrocket/config/*.local.conf
 .idea/
 .vscode/
 .codex/
